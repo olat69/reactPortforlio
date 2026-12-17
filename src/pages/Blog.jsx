@@ -21,12 +21,13 @@ const Blog = () => {
         </header>
 
         <div className="grid gap-6 md:grid-cols-2">
-          {blogPosts.map((post) => (
+          {blogPosts.map((post, index) => (
             <article key={post.id} className="card overflow-hidden">
               {post.hero && (
                 <div className="h-40 bg-gray-100 overflow-hidden">
                   <img
                     src={post.hero}
+                    loading={index < 2 ? "eager" : "lazy"}
                     alt={post.title}
                     className="w-full h-full object-cover"
                   />
@@ -37,13 +38,14 @@ const Blog = () => {
                 <div className="flex items-center justify-between text-sm text-[var(--color-text-muted)] mb-2">
                   <div className="flex items-center gap-3">
                     <Calendar className="w-4 h-4" />
-                    <span>
-                      {new Date(post.date).toLocaleDateString(undefined, {
+                    <time dateTime={post.date}>
+                      {new Date(post.date).toLocaleDateString("en-US", {
+                        timeZone: "UTC",
                         year: "numeric",
                         month: "short",
                         day: "numeric",
                       })}
-                    </span>
+                    </time>
                   </div>
                   <div className="flex items-center gap-2">
                     <Clock className="w-4 h-4" />
@@ -51,14 +53,14 @@ const Blog = () => {
                   </div>
                 </div>
 
-                <h3 className="text-lg font-semibold mb-2">
+                <h2 className="text-lg font-semibold mb-2">
                   <Link
                     to={`/blog/${post.slug}`}
                     className="hover:text-[var(--color-accent)]"
                   >
                     {post.title}
                   </Link>
-                </h3>
+                </h2>
 
                 <p className="text-sm text-[var(--color-text-muted)] mb-3 line-clamp-3">
                   {post.excerpt}
@@ -79,7 +81,7 @@ const Blog = () => {
                     to={`/blog/${post.slug}`}
                     className="text-[var(--color-accent)] font-medium w-max sm:ml-4"
                   >
-                    Read →
+                    Read<span className="sr-only"> {post.title}</span> →
                   </Link>
                 </div>
               </div>

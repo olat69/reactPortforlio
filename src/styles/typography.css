@@ -83,3 +83,15 @@
   font-weight: 400;
   color: var(--color-text-muted);
 }
+
+.article-body h2 {
+  margin: 2rem 0 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.article-body p { margin-bottom: 1rem; }
+.article-body ul { list-style: disc; }
+.article-body ol { list-style: decimal; }
+.article-body li { margin: 0 0 0.5rem 1.25rem; }

@@ -145,7 +145,7 @@ export default function Hero() {
 
         {/* Hero portrait */}
         <div ref={imageRef} className="hero-image" aria-hidden="false">
-          <img src="/hero.jpeg" alt="Temitope Olaniyan" loading="eager" />
+          <img src="/hero.jpeg" alt="Temitope Olaniyan" width={1080} height={1080} loading="eager" />
         </div>
       </div>
 
@@ -190,114 +190,6 @@ export default function Hero() {
           }}
         />
       </div>
-
-      <style>{`
-        .hero-grid {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: clamp(2rem, 6vw, 5rem);
-        }
-        .hero-text {
-          flex: 1 1 480px;
-          min-width: 0;
-        }
-        .hero-cta-row {
-          display: flex;
-          align-items: center;
-          gap: 1rem;
-          flex-wrap: wrap;
-        }
-        .hero-download-cta {
-          display: inline-flex;
-          align-items: center;
-          gap: 0.625rem;
-          min-height: 2.75rem;
-          padding: 0.65rem 0.95rem;
-          border: 1px solid color-mix(in srgb, var(--color-accent) 34%, var(--color-border));
-          border-radius: 8px;
-          background: color-mix(in srgb, var(--color-bg-1) 48%, transparent);
-          color: var(--color-text-primary);
-          font-family: var(--font-sans);
-          font-size: 0.9375rem;
-          line-height: 1;
-          font-weight: 600;
-          letter-spacing: 0;
-          text-decoration: none;
-          transition:
-            transform 0.22s ease,
-            border-color 0.22s ease,
-            background 0.22s ease,
-            color 0.22s ease;
-        }
-        .hero-download-cta:hover {
-          transform: translateY(-1px);
-          border-color: var(--color-accent);
-          background: color-mix(in srgb, var(--color-accent) 10%, var(--color-bg-1));
-        }
-        .hero-download-cta:active {
-          transform: translateY(0);
-        }
-        .hero-download-icon {
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          width: 1rem;
-          height: 1rem;
-          color: var(--color-accent);
-        }
-        .hero-image {
-          flex: 0 0 auto;
-          width: clamp(220px, 30vw, 380px);
-          position: relative;
-        }
-        .hero-image::before {
-          content: "";
-          position: absolute;
-          inset: -6%;
-          border-radius: 50%;
-          background: radial-gradient(
-            circle at 50% 50%,
-            color-mix(in srgb, var(--color-accent) 18%, transparent) 0%,
-            transparent 70%
-          );
-          z-index: -1;
-        }
-        .hero-image img {
-          width: 100%;
-          height: auto;
-          display: block;
-          border-radius: 50%;
-          box-shadow:
-            0 0 0 1px color-mix(in srgb, var(--color-accent) 28%, transparent),
-            0 24px 70px color-mix(in srgb, var(--color-accent) 16%, transparent);
-        }
-        @media (max-width: 820px) {
-          .hero-grid {
-            flex-direction: column-reverse;
-            align-items: flex-start;
-          }
-          .hero-image {
-            width: clamp(180px, 48vw, 260px);
-            align-self: center;
-          }
-        }
-
-        @keyframes heroGlow {
-          from { opacity: 0.6; transform: scale(1); }
-          to   { opacity: 1;   transform: scale(1.15); }
-        }
-        @keyframes heroGlow2 {
-          from { opacity: 0.8; transform: scale(1.1); }
-          to   { opacity: 0.4; transform: scale(0.95); }
-        }
-        @keyframes scrollLine {
-          0%   { transform: scaleY(0); transform-origin: top; }
-          50%  { transform: scaleY(1); transform-origin: top; }
-          51%  { transform: scaleY(1); transform-origin: bottom; }
-          100% { transform: scaleY(0); transform-origin: bottom; }
-        }
-      `}</style>
     </section>
   );
 }

@@ -1,33 +1,36 @@
-import { createContext, useContext, useEffect, useState } from "react";
-
-const ThemeContext = createContext();
-
-export const useTheme = () => {
-  const context = useContext(ThemeContext);
-  if (!context) throw new Error("useTheme must be used within a ThemeProvider");
-  return context;
-};
+import { useEffect, useState } from "react";
+import { ThemeContext } from "./useTheme";
 
 export const ThemeProvider = ({ children }) => {
-  const [theme, setTheme] = useState(() => {
-    const saved = localStorage.getItem("theme");
-    if (saved) return saved;
-    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  });
+  // The first client render must match the HTML produced at build time.
+  const [theme, setTheme] = useState(null);
 
   useEffect(() => {
+    const preferred = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    try {
+      setTheme(localStorage.getItem("theme") || preferred);
+    } catch {
+      setTheme(preferred);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!theme) return;
     const root = document.documentElement;
-    // Remove both, add the current one
     root.classList.remove("dark", "light");
     root.classList.add(theme);
-    localStorage.setItem("theme", theme);
+    try {
+      localStorage.setItem("theme", theme);
+    } catch {
+      // The theme still works for this visit when storage is blocked.
+    }
   }, [theme]);
 
   const toggleTheme = () =>
     setTheme((prev) => (prev === "light" ? "dark" : "light"));
 
   return (
-    <ThemeContext.Provider value={{ theme, toggleTheme }}>
+    <ThemeContext.Provider value={{ theme: theme ?? "dark", toggleTheme }}>
       {children}
     </ThemeContext.Provider>
   );

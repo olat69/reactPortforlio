@@ -71,6 +71,7 @@ export const projects = [
   },
   {
     title: "Magical Docs",
+    articleSlug: "magical-docs-ai-documentation-architecture",
     focus: "Answers backed by source code",
     image: project8,
     description:
@@ -112,6 +113,7 @@ export const projects = [
   {
     title: "Nitoon's Scriptwriter",
     focus: "Screenwriting and AI storytelling",
+    articleSlug: "building-nitoons-cross-platform-scriptwriting",
     image: project7,
     description:
       "Nitoons Scriptwriter is a mobile app for writing and editing screenplays. In the wider Nitoons suite, AI can analyze scripts, read text aloud, and create images. Writers can use those tools to hear dialogue and explore the look of a scene while the script is still taking shape.",

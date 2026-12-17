@@ -1,4 +1,3 @@
-import { motion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import cert1 from "../../assets/cert-1.jpeg";
 import cert2 from "../../assets/cert-2.jpeg";
@@ -56,12 +55,12 @@ export default function Certifications() {
           }}
         >
           {CERTS.map((cert) => (
-            <motion.a
+            <a
               key={cert.url}
               href={cert.url}
               target="_blank"
               rel="noopener noreferrer"
-              whileHover={{ y: -4, transition: { duration: 0.25 } }}
+              className="motion-safe:hover:-translate-y-1"
               style={{
                 display: "flex",
                 gap: "1.25rem",
@@ -70,7 +69,7 @@ export default function Certifications() {
                 border: "1px solid var(--color-border)",
                 borderRadius: "6px",
                 textDecoration: "none",
-                transition: "border-color 0.25s ease",
+                transition: "border-color 0.25s ease, translate 0.25s ease",
               }}
               onMouseEnter={(e) =>
                 (e.currentTarget.style.borderColor =
@@ -132,7 +131,7 @@ export default function Certifications() {
                   Verify <ArrowUpRight size={12} />
                 </span>
               </div>
-            </motion.a>
+            </a>
           ))}
         </div>
       </div>

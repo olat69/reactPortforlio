@@ -1,27 +1,16 @@
 import { useParams, Link } from "react-router-dom";
 import { Calendar, Clock } from "lucide-react";
+import NotFound from "./NotFound";
 import { blogPosts } from "../content";
 
 const BlogDetail = () => {
   const { slug } = useParams();
   const blogPost = blogPosts.find((post) => post.slug === slug);
 
-  if (!blogPost) {
-    return (
-      <section className="py-20 text-center">
-        <h1 className="text-3xl font-bold">Post not found</h1>
-        <Link
-          to="/blog"
-          className="mt-4 inline-block text-[var(--color-accent)]"
-        >
-          Back to blog
-        </Link>
-      </section>
-    );
-  }
+  if (!blogPost) return <NotFound />;
 
   return (
-    <section className="py-12 max-w-3xl mx-auto">
+    <article className="pt-28 pb-12 px-5 max-w-3xl mx-auto">
       <Link
         to="/blog"
         className="text-sm text-[var(--color-text-muted)] mb-4 inline-block"
@@ -40,10 +29,17 @@ const BlogDetail = () => {
       )}
 
       <h1 className="text-2xl md:text-3xl font-bold mb-2">{blogPost.title}</h1>
+      <p className="mb-2">
+        By <Link to="/#about" className="underline">Temitope Olaniyan</Link>
+      </p>
       <div className="flex items-center gap-4 text-sm text-[var(--color-text-muted)] mb-6">
         <div className="flex items-center gap-2">
           <Calendar className="w-4 h-4" />
-          {new Date(blogPost.date).toLocaleDateString()}
+          <time dateTime={blogPost.date}>
+            {new Date(blogPost.date).toLocaleDateString("en-US", {
+              timeZone: "UTC", dateStyle: "long",
+            })}
+          </time>
         </div>
         <div className="flex items-center gap-2">
           <Clock className="w-4 h-4" />
@@ -52,12 +48,12 @@ const BlogDetail = () => {
       </div>
 
       <div
-        className="prose max-w-none"
+        className="type-body article-body"
         dangerouslySetInnerHTML={{ __html: blogPost.content }}
       />
 
       <div className="mt-12">
-        <h3 className="text-lg font-semibold mb-3">Tags</h3>
+        <h2 className="text-lg font-semibold mb-3">Tags</h2>
         <div className="flex gap-2 flex-wrap">
           {blogPost.tags.map((t) => (
             <span
@@ -69,7 +65,7 @@ const BlogDetail = () => {
           ))}
         </div>
       </div>
-    </section>
+    </article>
   );
 };
 
