@@ -10,6 +10,10 @@ const expected = ["/", "/blog", ...posts.map((name) => "/blog/" + name.slice(0, 
 assert.deepEqual([...paths].sort(), expected.sort(), "Sitemap must list each public page once");
 
 const origin = urls[0].origin;
+const verificationFile = "googlef68515f8ec5dc4d6.html";
+assert.equal(read(verificationFile).trim(), `google-site-verification: ${verificationFile}`);
+assert.ok(!JSON.parse(readFileSync("vercel.json", "utf8")).cleanUrls,
+  "Vercel cleanUrls redirects the Google verification file away from its .html URL");
 assert.ok(read("robots.txt").includes(`Sitemap: ${origin}/sitemap.xml`));
 assert.match(read("404.html"), /name="robots" content="noindex"/);
 assert.doesNotMatch(read("404.html"), /rel="canonical"/);

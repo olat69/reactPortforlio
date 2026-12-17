@@ -21,7 +21,7 @@ The SEO check reads the built files. It checks the sitemap against the generated
 - Add articles to [src/content/blogPosts.js](src/content/blogPosts.js). Give each a unique ID, permanent lowercase hyphenated slug, title, descriptive excerpt, publication date in YYYY-MM-DD format, tags, reading time, image and trusted HTML content. Start article sections with `h2`. The template supplies the `h1`. Verify project claims and link to original sources for quotations and talks.
 - To link a project to its article, set `articleSlug` in [src/content/projects.js](src/content/projects.js). Keep existing URLs stable. If a published URL changes, add a permanent redirect in [vercel.json](vercel.json) and update internal links.
 - Every build regenerates article metadata, social previews, structured data, `robots.txt` and `sitemap.xml`. For a new standalone page, add its route to [App.jsx](src/App.jsx), metadata to [seo.js](src/seo.js), public path to [prerender.jsx](src/prerender.jsx) and expected output to [check-seo.mjs](scripts/check-seo.mjs).
-- Keep Vercel clean URLs enabled. A catch-all rewrite to the homepage would hide missing URLs and could serve the wrong metadata.
+- Keep the Google verification file in `public/` after verification. The blog uses targeted redirects and rewrites in `vercel.json` so Google can fetch the exact `.html` filename directly. Enabling global `cleanUrls` would redirect that URL.
 
 ## After deployment
 

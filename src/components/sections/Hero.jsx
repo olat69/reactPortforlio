@@ -20,7 +20,8 @@ export default function Hero() {
       "(prefers-reduced-motion: reduce)",
     ).matches;
 
-    if (prefersReduced) return;
+    // The intro coordinates its own hero entrance with the owl's landing.
+    if (prefersReduced || document.documentElement.hasAttribute("data-owl-intro")) return;
 
     const ctx = gsap.context(() => {
       /* Split name into words */

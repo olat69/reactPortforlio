@@ -169,7 +169,7 @@ export default function Navbar() {
               borderRadius: "8px",
             }}
           >
-            <img src="/teal-owl.webp" alt="" width={40} height={40} />
+            <img id="nav-owl" src="/teal-owl.webp" alt="" width={40} height={40} />
           </Link>
 
           {/* Controls: theme toggle + hamburger */}
