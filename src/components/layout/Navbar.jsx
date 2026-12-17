@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import gsap from "gsap";
-import { useTheme } from "../../contexts/ThemeContext";
+import { useTheme } from "../../contexts/useTheme";
 
 const NAV_LINKS = [
   { label: "About", href: "#about" },
@@ -330,7 +330,7 @@ export default function Navbar() {
             ) : (
               <a
                 key={label}
-                href={href}
+                href={`/${href}`}
                 data-menu-link
                 data-cursor="hover"
                 onClick={(e) => handleAnchorClick(e, href)}

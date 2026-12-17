@@ -15,7 +15,7 @@ const Home = () => {
     if (!hash) return;
     // Wait one frame for sections to render, then scroll
     const id = setTimeout(() => {
-      document.querySelector(hash)?.scrollIntoView({ behavior: "smooth" });
+      document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: "smooth" });
     }, 80);
     return () => clearTimeout(id);
   }, [hash]);
@@ -23,13 +23,13 @@ const Home = () => {
   return (
     <>
       <Hero />
-    <About />
-    <Work />
-    <Stack />
-    <Timeline />
-    <Certifications />
-    <Contact />
-  </>
+      <About />
+      <Work />
+      <Stack />
+      <Timeline />
+      <Certifications />
+      <Contact />
+    </>
   );
 };
 

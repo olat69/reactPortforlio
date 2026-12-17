@@ -2,24 +2,13 @@ import { useEffect, useState } from "react";
 import fallbackLogo from "../../assets/port-icon.jpg";
 import { HERO_ROLE } from "../../content";
 
-const INTRO_KEY = "portfolio_intro_seen_v1";
-const INTRO_DURATION_MS = 3200;
+const INTRO_DURATION_MS = 1300;
 
 export default function IntroSplash({ onComplete }) {
   const [logoSrc, setLogoSrc] = useState("/temitope_swe_logo_v3.svg");
 
   useEffect(() => {
-    const prefersReduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    const timeout = window.setTimeout(
-      () => {
-        sessionStorage.setItem(INTRO_KEY, "true");
-        onComplete?.();
-      },
-      prefersReduced ? 450 : INTRO_DURATION_MS,
-    );
-
+    const timeout = window.setTimeout(onComplete, INTRO_DURATION_MS);
     return () => window.clearTimeout(timeout);
   }, [onComplete]);
 
@@ -36,7 +25,7 @@ export default function IntroSplash({ onComplete }) {
         placeItems: "center",
         padding: "clamp(1rem, 3vw, 2rem)",
         animation: "introFadeOut 0.55s ease forwards",
-        animationDelay: "2.6s",
+        animationDelay: "0.75s",
       }}
     >
       <div
@@ -64,10 +53,7 @@ export default function IntroSplash({ onComplete }) {
 
       <button
         type="button"
-        onClick={() => {
-          sessionStorage.setItem(INTRO_KEY, "true");
-          onComplete?.();
-        }}
+        onClick={onComplete}
         style={{
           position: "absolute",
           right: "clamp(0.75rem, 2vw, 1.25rem)",
@@ -102,8 +88,4 @@ export default function IntroSplash({ onComplete }) {
       `}</style>
     </div>
   );
-}
-
-export function shouldShowIntro() {
-  return !sessionStorage.getItem(INTRO_KEY);
 }

@@ -82,6 +82,9 @@ export default function About() {
             >
               <img
                 src={profilePic}
+                loading="lazy"
+                width={810}
+                height={1080}
                 alt="Temitope Olaniyan"
                 style={{
                   width: "100%",

@@ -47,19 +47,19 @@ const NotFound = () => {
               Home
             </Link>
             <Link
-              to="/about"
+              to="/#about"
               className="text-[var(--text-accent)] hover:underline"
             >
               About
             </Link>
             <Link
-              to="/projects"
+              to="/#work"
               className="text-[var(--text-accent)] hover:underline"
             >
               Projects
             </Link>
             <Link
-              to="/experience"
+              to="/#timeline"
               className="text-[var(--text-accent)] hover:underline"
             >
               Experience
@@ -71,7 +71,7 @@ const NotFound = () => {
               Blog
             </Link>
             <Link
-              to="/contact"
+              to="/#contact"
               className="text-[var(--text-accent)] hover:underline"
             >
               Contact

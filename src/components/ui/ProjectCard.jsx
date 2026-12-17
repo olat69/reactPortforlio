@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 
@@ -220,7 +221,7 @@ export function CompactCard({ project }) {
         </div>
 
         {/* Links */}
-        <div style={{ display: "flex", gap: "1rem" }}>
+        <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
           {url && (
             <a
               href={url}
@@ -259,6 +260,14 @@ export function CompactCard({ project }) {
             >
               <FaGithub size={13} /> Code
             </a>
+          )}
+          {project.articleSlug && (
+            <Link
+              to={`/blog/${project.articleSlug}`}
+              className="text-sm underline underline-offset-4"
+            >
+              How I built {title}
+            </Link>
           )}
         </div>
       </div>
