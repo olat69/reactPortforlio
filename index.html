@@ -5,6 +5,18 @@
     <link rel="icon" type="image/png" sizes="64x64" href="/teal-owl-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0d1117" />
+    <!-- Decide before first paint so the pre-rendered hero never flashes over the owl. -->
+    <script>
+      try {
+        const key = "portfolio_intro_seen_v2";
+        if (location.pathname === "/" && !location.hash &&
+            !matchMedia("(prefers-reduced-motion: reduce)").matches &&
+            !sessionStorage.getItem(key)) {
+          sessionStorage.setItem(key, "true");
+          document.documentElement.dataset.owlIntro = "";
+        }
+      } catch { /* Skip the intro if session storage is blocked. */ }
+    </script>
     <!--page-head-->
     <noscript><style>body { cursor: auto; }</style></noscript>
   </head>

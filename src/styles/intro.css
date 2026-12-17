@@ -1,0 +1,149 @@
+.owl-intro { display: none; }
+
+/* All motion starts with the first paint of the home page. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-owl-intro] .owl-intro {
+    --settle: cubic-bezier(.18, .8, .22, 1);
+    --flight: cubic-bezier(.65, 0, .15, 1);
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    cursor: auto;
+    animation: intro-end 2.6s step-end forwards;
+  }
+
+  [data-owl-intro] #nav-owl {
+    animation: nav-handoff .1s 2.5s linear both;
+  }
+
+  [data-owl-intro] .hero-grid {
+    animation: hero-arrive .58s 2.02s cubic-bezier(.18, .8, .22, 1) both;
+  }
+}
+
+.intro-night {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 42%, #0a262c, #0c151b 42%, #0f1115 80%);
+  animation: night-lift .63s 1.94s var(--flight) both;
+}
+
+.intro-sky {
+  position: absolute;
+  inset: 0;
+  background: repeating-radial-gradient(circle at 50% 45%,
+    transparent 0 calc(12vmin - 1px), #62dfda20 12vmin);
+  mask-image: radial-gradient(circle at 50% 45%, transparent 15%, #000 35%, transparent 72%);
+  animation: sky-open 2.15s ease-out both;
+}
+
+.intro-signature {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  color: #f1f4f8;
+  pointer-events: none;
+}
+
+.intro-mark {
+  width: clamp(88px, 21vmin, 178px);
+  aspect-ratio: 1;
+  margin-bottom: clamp(16px, 3.5vmin, 32px);
+}
+
+.intro-owl {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  animation: owl-flight .79s 1.8s var(--flight) both, nav-handoff .1s 2.5s linear reverse forwards;
+}
+
+.intro-brow, .intro-cheek {
+  stroke-dasharray: 1;
+  animation: trace-plumage .52s .06s ease-in-out both;
+}
+.intro-cheek { animation-delay: .17s; }
+.intro-eyes, .intro-beak { transform-box: fill-box; transform-origin: center; }
+.intro-beak { animation: beak-in .29s .43s var(--settle) both; }
+.intro-eyes {
+  filter: drop-shadow(0 0 7px #ffa30290);
+  animation: owl-blink 1.65s ease-in-out both;
+}
+
+.intro-name {
+  font: 600 clamp(1.8rem, min(8.5vw, 7vmin + .5rem), 3.75rem)/1.1 var(--font-display);
+  letter-spacing: -.045em;
+  animation: signature-in .54s .55s var(--settle) both, signature-out .32s 1.7s ease-in both;
+}
+
+.intro-role {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: clamp(10px, 2vmin, 18px);
+  font: 400 clamp(.65rem, 1.6vmin, .875rem)/1.4 var(--font-mono);
+  color: #65dcd5;
+  text-transform: uppercase;
+  letter-spacing: .26em;
+  animation: signature-in .46s .75s var(--settle) both, signature-out .32s 1.62s ease-in both;
+}
+
+.intro-role::before, .intro-role::after {
+  content: "";
+  width: clamp(32px, 7vmin, 60px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #35aaac);
+}
+.intro-role::after { transform: rotate(180deg); }
+
+.intro-skip {
+  position: absolute;
+  bottom: max(1.25rem, 4vh, env(safe-area-inset-bottom));
+  right: max(1.5rem, 4vw);
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  min-height: 44px;
+  padding-inline: .5rem;
+  color: #c0d1d6;
+  font: 400 .72rem var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  cursor: pointer;
+  animation: signature-out .26s 1.78s ease-in forwards;
+}
+
+.intro-skip:is(:hover, :focus-visible) { color: #65dcd5; }
+
+@keyframes trace-plumage {
+  from { stroke-dashoffset: 1; opacity: 0; }
+  20% { opacity: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes beak-in { from { transform: translateY(-6px) scale(0); } }
+@keyframes owl-blink {
+  0%, 30% { transform: scaleY(.08); }
+  45% { transform: scaleY(1.15); }
+  52%, 79%, 100% { transform: scaleY(1); }
+  85% { transform: scaleY(.09); }
+}
+@keyframes sky-open {
+  from { opacity: 0; transform: scale(.73); }
+  45%, 76% { opacity: .8; }
+  to { opacity: 0; transform: scale(1.09); }
+}
+@keyframes signature-in { from { opacity: 0; transform: translateY(14px); } }
+@keyframes signature-out { to { opacity: 0; transform: translateY(-12px); } }
+@keyframes owl-flight {
+  0% { transform: translateY(0) scale(1); }
+  14% { transform: translateY(6px) scale(1.025); }
+  100% { transform: translate(var(--dock-x), var(--dock-y)) scale(var(--dock-scale)); }
+}
+@keyframes night-lift { to { transform: translateY(-101%); } }
+@keyframes hero-arrive { from { opacity: 0; transform: translateY(24px); } }
+@keyframes nav-handoff { from { opacity: 0; } to { opacity: 1; } }
+@keyframes intro-end { from { visibility: visible; } to { visibility: hidden; } }

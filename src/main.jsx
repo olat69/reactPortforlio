@@ -5,6 +5,7 @@ import { HelmetProvider } from "react-helmet-async";
 import "./styles/tokens.css";
 import "./styles/typography.css";
 import "./styles/hero.css";
+import "./styles/intro.css";
 import App from "./App";
 
 const root = document.getElementById("root");
