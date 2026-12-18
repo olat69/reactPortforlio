@@ -12,9 +12,9 @@ export const blogPosts = [
  {
   id: 1,
   slug: "building-nitoons-cross-platform-scriptwriting",
-  title: "Building Nitoons: Lessons from Creating a Cross‑Platform Scriptwriting App",
-  excerpt: "How I built a mobile-first scriptwriting app with offline sync, lightweight collaboration, and export capabilities.",
-  summary: "Practical lessons in mobile-first UX, offline sync, and real-time collaboration from building a scriptwriting app.",
+  relatedSlug: "practical-api-design-fastapi-node",
+  title: "Building an offline screenwriting app with React Native",
+  excerpt: "Building Nitoons Scriptwriter for mobile, with local autosave, offline editing, conflict resolution and screenplay export.",
   tags: ["React Native", "Mobile", "Realtime", "UX"],
   date: "2025-01-20",
   readTime: "7 min read",
@@ -30,7 +30,7 @@ export const blogPosts = [
     </div>
 
     <h2>Mobile-First UX: Making It Feel Like Paper</h2>
-    <p>Writers often capture ideas on the go, so the editor needed to be fast to open, distraction-free, and predictable. I focused on three key areas:</p>
+    <p>Writers often capture ideas on the go, so the editor needed to be fast to open, distraction-free, and predictable. The design focused on three key areas:</p>
     <ul>
       <li><strong>Minimal chrome:</strong> Contextual toolbars that appear only when needed, keeping the writing surface clean and focused.</li>
       <li><strong>Semantic formatting:</strong> Using script-specific elements (scene headings, action, dialogue) rather than complex WYSIWYG markup, making the editor faster and more intuitive.</li>
@@ -40,11 +40,11 @@ export const blogPosts = [
     <div class="tech-talk">
 
       <p><strong>"Building Fluid Interfaces"</strong> by Nathan Gitter (WWDC-style)</p>
-      <p>Nathan, designer at Apple, breaks down the principles behind iOS's natural-feeling interactions. He covers gesture recognizers, spring animations, and how to create interfaces that respond predictably to user input—essential for a distraction-free writing experience.</p>
+      <p>Nathan, designer at Apple, breaks down the principles behind iOS's natural-feeling interactions. He covers gesture recognizers, spring animations, and how to create interfaces that respond predictably to user input. Predictable interactions help writers stay focused.</p>
     </div>
 
     <h2>Offline-First Architecture</h2>
-    <p>Mobile connectivity is unreliable, so I designed the app with an offline-first approach where local storage is the source of truth:</p>
+    <p>Mobile connectivity is unreliable, so the app uses an offline-first approach where local storage is the source of truth:</p>
     <ul>
       <li><strong>Local persistence:</strong> SQLite and AsyncStorage serve as the primary data store, ensuring the app works perfectly without internet.</li>
       <li><strong>Operation-based sync:</strong> Changes are recorded as discrete operations and queued for background synchronization when connectivity returns.</li>
@@ -58,7 +58,7 @@ export const blogPosts = [
     </div>
 
     <h2>Collaboration: Pragmatic Over Perfect</h2>
-    <p>Implementing full CRDTs (Conflict-free Replicated Data Types) would have been ideal but unnecessarily complex for the initial release. Instead, I focused on shipping a practical collaboration system:</p>
+    <p>Implementing full CRDTs (Conflict-free Replicated Data Types) would have been ideal but unnecessarily complex for the initial release. The initial release used a practical collaboration system:</p>
     <ul>
       <li><strong>Optimistic updates:</strong> Changes appear instantly with presence indicators showing who else is editing.</li>
       <li><strong>Patch-based sync:</strong> Sending only the changes (diffs) rather than entire documents reduces bandwidth usage significantly.</li>
@@ -87,7 +87,7 @@ export const blogPosts = [
     </div>
 
     <h2>Performance & Battery Optimization</h2>
-    <p>Background sync can quickly drain mobile batteries if not carefully managed. I implemented several optimizations:</p>
+    <p>Background sync can quickly drain mobile batteries if not carefully managed. Several optimizations help:</p>
     <ul>
       <li><strong>Smart sync frequency:</strong> Adjusting background task intervals based on user activity and battery level.</li>
       <li><strong>Efficient diffs:</strong> Sending minimal data patches instead of full document syncs.</li>
@@ -107,7 +107,7 @@ export const blogPosts = [
     </div>
 
     <h2>Key Takeaways</h2>
-    <p>Building Scriptwriter taught me that great mobile apps start with a delightful core experience, then add complexity incrementally. By prioritizing offline-first architecture and pragmatic collaboration features, I created an app that writers actually enjoy using—even in subway tunnels or on planes without WiFi.</p>
+    <p>Building Scriptwriter taught me that great mobile apps start with a delightful core experience, then add complexity incrementally. By prioritizing offline-first architecture and pragmatic collaboration features, I created an app that writers actually enjoy using, even in subway tunnels or on planes without WiFi.</p>
     <p>The most important lesson: ship a working product that solves the core problem first, then iterate based on real user feedback. Perfect sync algorithms matter less than an editor that doesn't lose your work.</p>
     
     <div class="tech-talk">
@@ -120,10 +120,10 @@ export const blogPosts = [
  {
   id: 2,
   slug: "magical-docs-ai-documentation-architecture",
-  title: "Magical Docs: Architecting an AI‑Assisted Documentation Platform",
-  excerpt: "Designing a practical, evidence-backed documentation system using embeddings, RAG, and incremental indexing.",
-  summary: "A pragmatic architecture for making documentation living and searchable using retrieval-augmented generation with provenance.",
-  tags: ["Documentation", "AI", "RAG", "Architecture"],
+  relatedSlug: "practical-api-design-fastapi-node",
+  title: "How Magical Docs uses RAG to answer questions about code",
+  excerpt: "Inside the retrieval pipeline for a GitHub app, from indexing code and generating embeddings to linking each answer to the relevant lines.",
+  tags: ["LangChain", "OpenAI", "RAG", "GitHub"],
   date: "2025-01-12",
   readTime: "8 min read",
   hero: ai,
@@ -173,7 +173,7 @@ export const blogPosts = [
     </div>
 
     <h2>Building User Trust Through UX</h2>
-    <p>AI-generated answers are only useful if users trust them. I implemented several features to build that trust:</p>
+    <p>AI-generated answers are only useful if users trust them. Several features help build that trust:</p>
     <ul>
       <li><strong>Source Attribution:</strong> Every answer displays the exact source lines with clickable links to the file and line number in the repository.</li>
       <li><strong>"Explain This Function" View:</strong> An interactive mode that highlights code with inline AI-generated annotations, making complex functions easier to understand.</li>
@@ -182,12 +182,12 @@ export const blogPosts = [
     
     <div class="tech-talk">
       <p><strong>"Designing for Trust in AI Systems"</strong> by Q Vera Liao (Microsoft Research)</p>
-      <p>Vera presents research on how users form mental models of AI systems and what interface patterns build appropriate trust. She covers transparency techniques, explanability methods, and the importance of showing uncertainty and provenance—directly applicable to documentation AI.</p>
+      <p>Vera presents research on how users form mental models of AI systems and what interface patterns build appropriate trust. She explains how to show users where an AI system found an answer and how certain it is. Both details help readers evaluate answers about documentation.</p>
     </div>
     
     <div class="tech-talk">
       <p><strong>"Semantic Code Search at GitHub"</strong> by Hamel Husain (GitHub Universe)</p>
-      <p>Hamel shares how GitHub built code search using embeddings and neural approaches. He discusses ranking algorithms, snippet extraction, and UI patterns that help developers quickly assess result relevance—lessons that translate well to documentation search interfaces.</p>
+      <p>Hamel shares how GitHub built code search using embeddings and neural approaches. He discusses ranking algorithms, snippet extraction, and UI patterns that help developers quickly assess result relevance. The same techniques can improve documentation search.</p>
     </div>
 
     <h2>Security & Enterprise Compliance</h2>
@@ -206,7 +206,7 @@ export const blogPosts = [
     
     <div class="tech-talk">
       <p><strong>"Building Compliant ML Systems in Regulated Industries"</strong> by Rumman Chowdhury (Parity AI)</p>
-      <p>Rumman discusses audit trails, model versioning, explainability requirements, and GDPR compliance for ML systems handling sensitive data. She shares frameworks for documenting model decisions and maintaining compliance documentation—critical for enterprise deployments.</p>
+      <p>Rumman discusses audit trails, model versioning, explainability requirements, and GDPR compliance for ML systems handling sensitive data. She shares frameworks for documenting model decisions and maintaining the compliance records needed for enterprise deployments.</p>
     </div>
 
     <h2>Results & Lessons Learned</h2>
@@ -222,9 +222,9 @@ export const blogPosts = [
  {
   id: 3,
   slug: "designing-scalable-bookstore-payments-ux",
-  title: "Designing a Scalable Bookstore: Secure Payments, Cart UX & Inventory",
-  excerpt: "Lessons from building Delight BookstorE: checkout reliability, inventory integrity, and conversion-focused UX.",
-  summary: "Patterns and trade-offs for building reliable ecommerce: payments, inventory, and UX that converts.",
+  relatedSlug: "observability-admin-dashboards-metrics-ux",
+  title: "Building a bookstore checkout that keeps inventory in sync",
+  excerpt: "Handling payment confirmation, inventory reservations and guest checkout for an online bookstore, including what happens when payments fail.",
   tags: ["Ecommerce", "Payments", "UX", "Node.js"],
   date: "2024-12-18",
   readTime: "7 min read",
@@ -239,7 +239,7 @@ export const blogPosts = [
     </div>
 
     <h2>Payment Security Best Practices</h2>
-    <p>Handling payments securely was my top priority. I implemented industry-standard practices:</p>
+    <p>Handling payments securely was my top priority. The implementation follows industry-standard practices:</p>
     <ul>
       <li><strong>Tokenized payments:</strong> Using payment provider tokens ensures our servers never handle raw card data, maintaining PCI compliance without extensive certification.</li>
       <li><strong>Webhook validation:</strong> All payment events are cryptographically validated and reconciled server-side to prevent fraud and ensure transaction integrity.</li>
@@ -257,7 +257,7 @@ export const blogPosts = [
     </div>
 
     <h2>Preventing Oversells: Inventory Management</h2>
-    <p>Nothing damages customer trust like overselling. I implemented a reservation-based inventory system:</p>
+    <p>Nothing damages customer trust like overselling. A reservation-based inventory system addresses that risk:</p>
     <ul>
       <li><strong>Temporary reservations:</strong> Stock is reserved when checkout begins, held for a short window (typically 10 minutes), then released if payment doesn't complete.</li>
       <li><strong>Atomic operations:</strong> For popular books, atomic database operations and distributed locks serialize inventory decrements, preventing race conditions.</li>
@@ -275,7 +275,7 @@ export const blogPosts = [
     </div>
 
     <h2>Optimizing for Conversion</h2>
-    <p>Reducing friction in the checkout flow directly impacts sales. I focused on these high-impact patterns:</p>
+    <p>Reducing friction in the checkout flow directly impacts sales. The checkout uses these patterns:</p>
     <ul>
       <li><strong>Guest checkout:</strong> Allowing email-only checkout removes the barrier of account creation for first-time buyers, significantly reducing cart abandonment.</li>
       <li><strong>Saved payment methods:</strong> Returning customers can securely save payment information for one-click purchases, improving repeat purchase rates.</li>
@@ -293,7 +293,7 @@ export const blogPosts = [
     </div>
 
     <h2>Performance & Monitoring</h2>
-    <p>A slow checkout flow kills conversions. I implemented strategic caching and monitoring:</p>
+    <p>A slow checkout flow kills conversions. Caching and monitoring help keep it responsive:</p>
     <ul>
       <li><strong>Aggressive caching:</strong> Product pages are heavily cached at the CDN level, but cart and checkout remain dynamic to show real-time inventory and pricing.</li>
       <li><strong>Payment monitoring:</strong> Real-time alerts track payment failure rates, allowing quick response to processor issues or configuration problems.</li>
@@ -311,7 +311,7 @@ export const blogPosts = [
     </div>
 
     <h2>Key Lessons</h2>
-    <p>Building a reliable e-commerce platform taught me that trust, clarity, and technical robustness are inseparable. Every technical decision—from payment tokenization to inventory locking—ultimately serves the goal of creating a checkout experience that customers can depend on.</p>
+    <p>Building a reliable e-commerce platform taught me that trust, clarity, and technical robustness are inseparable. Every technical decision, from payment tokenization to inventory locking, helps make checkout reliable for customers.</p>
     <p>The biggest insight: customers don't see your elegant architecture or clever algorithms. They see whether their order goes through smoothly, arrives on time, and matches their expectations. Technical excellence in e-commerce means building systems that consistently deliver on that simple promise.</p>
     
     <div class="tech-talk">
@@ -323,23 +323,23 @@ export const blogPosts = [
   {
   id: 4,
   slug: "practical-api-design-fastapi-node",
-  title: "Practical API Design with FastAPI & Node: Choosing the Right Tool for the Job",
-  excerpt: "A pragmatic comparison and patterns for building maintainable APIs with FastAPI or Node/Express.",
-  summary: "When to use FastAPI vs Node and shared principles for robust API design.",
+  relatedSlug: "magical-docs-ai-documentation-architecture",
+  title: "FastAPI vs Node.js for backend API development",
+  excerpt: "Choosing between FastAPI and Express for Python and TypeScript projects, with examples of validation, testing and API monitoring.",
   tags: ["API", "FastAPI", "Node.js", "Backend"],
   date: "2025-01-02",
   readTime: "6 min read",
   hero: api,
   content: `
     <h2>The Right Tool for the Job</h2>
-    <p>When building APIs, both Node.js/Express and FastAPI are excellent choices. Throughout my projects, I've learned that the best framework isn't determined by benchmarks or trends—it's the one that matches your team's expertise, your project's requirements, and your deployment constraints.</p>
+    <p>When building APIs, both Node.js/Express and FastAPI are excellent choices. Throughout my projects, I've learned that benchmarks and trends only tell part of the story. The best framework matches your team's expertise, your project's requirements, and your deployment constraints.</p>
     
     <div class="tech-talk">
       <p><strong>"Choosing Your Backend Stack in 2024"</strong> by Kelsey Hightower (Google Cloud Next)</p>
       <p>Kelsey provides a framework for making backend technology decisions beyond hype cycles. He discusses team velocity, operational overhead, ecosystem maturity, and total cost of ownership. His pragmatic approach helps teams make informed choices based on their specific constraints rather than following trends.</p>
     </div>
 
-    <h2>When I Choose Node.js/Express</h2>
+    <h2>When to choose Node.js/Express</h2>
     <p>Node.js shines in specific scenarios where its ecosystem provides clear advantages:</p>
     <ul>
       <li><strong>Full-stack JavaScript:</strong> When working with a JavaScript/TypeScript frontend, sharing types, utilities, and validation logic between frontend and backend eliminates duplication and reduces bugs.</li>
@@ -357,7 +357,7 @@ export const blogPosts = [
       <p>Kent demonstrates how to leverage TypeScript for end-to-end type safety between frontend and backend, covering tRPC, shared validation schemas with Zod, and patterns for maintaining type consistency across your stack without code generation.</p>
     </div>
 
-    <h2>When I Choose FastAPI</h2>
+    <h2>When to choose FastAPI</h2>
     <p>FastAPI becomes my go-to choice when Python's strengths align with project needs:</p>
     <ul>
       <li><strong>Automatic documentation:</strong> Built-in OpenAPI documentation generation with Swagger UI means API docs are always up-to-date without extra effort.</li>
@@ -432,9 +432,9 @@ export const blogPosts = [
   {
   id: 5,
   slug: "observability-admin-dashboards-metrics-ux",
-  title: "Building Observability into Admin Dashboards: Metrics, UX, and Real‑Time Insights",
-  excerpt: "How to transform raw events into actionable insights in admin dashboards—with performance and security in mind.",
-  summary: "Principles for building dashboards that help teams act: data pipelines, UX, and real-time considerations.",
+  relatedSlug: "practical-api-design-fastapi-node",
+  title: "Designing a real-time admin dashboard for OneTake",
+  excerpt: "Turning casting activity into dashboard metrics for OneTake, chose which updates to stream and controlled access to sensitive data.",
   tags: ["Dashboard", "Analytics", "Realtime", "UX"],
   date: "2024-12-10",
   readTime: "7 min read",
@@ -454,7 +454,7 @@ export const blogPosts = [
     </div>
 
     <h2>Building the Data Pipeline</h2>
-    <p>The foundation of any effective dashboard is a solid data architecture. I designed a pipeline that separates heavy computation from the UI:</p>
+    <p>The foundation of any effective dashboard is a solid data architecture. The pipeline separates heavy computation from the UI:</p>
     <ul>
       <li><strong>Event instrumentation:</strong> Capture meaningful events throughout the application stack (user actions, system events, errors).</li>
       <li><strong>Stream processing:</strong> Events flow through a processing layer that computes aggregates and metrics in real-time.</li>
@@ -473,7 +473,7 @@ export const blogPosts = [
     </div>
 
     <h2>Real-Time vs. Batch: Finding the Balance</h2>
-    <p>Not all metrics need real-time updates. I optimized dashboard performance by matching update frequency to actual needs:</p>
+    <p>Not all metrics need real-time updates. The dashboard matches update frequency to actual needs:</p>
     <ul>
       <li><strong>Real-time (WebSocket/SSE):</strong> Critical KPIs like active users, live error rates, and system health metrics update instantly. These lightweight updates use Server-Sent Events for simplicity.</li>
       <li><strong>Near real-time (polling):</strong> Charts showing trends over time refresh every 30-60 seconds, balancing freshness with rendering cost.</li>
@@ -488,13 +488,13 @@ export const blogPosts = [
     
     <div class="tech-talk">
       <p><strong>"WebSockets vs Server-Sent Events"</strong> by Guillermo Rauch (Vercel/Socket.io)</p>
-      <p>Guillermo compares real-time protocols for dashboards, covering when SSE's simplicity beats WebSockets' flexibility. He discusses connection management, reconnection strategies, and how to handle backpressure when clients can't keep up with data rates—critical for real-time dashboards that don't overwhelm browsers.</p>
+      <p>Guillermo compares real-time protocols for dashboards, covering when SSE's simplicity beats WebSockets' flexibility. He discusses connection management, reconnection strategies, and how to handle backpressure when data arrives faster than a browser can process it.</p>
     </div>
 
     <h2>Security Through Role-Based Access</h2>
     <p>Admin dashboards contain sensitive data, so security cannot be an afterthought:</p>
     <ul>
-      <li><strong>Role-based access control (RBAC):</strong> Different user roles see only the data and actions they're authorized for—support staff don't need access to financial metrics.</li>
+      <li><strong>Role-based access control (RBAC):</strong> Different user roles see only the data and actions they're authorized for. For example, support staff don't need access to financial metrics.</li>
       <li><strong>PII redaction:</strong> Personally identifiable information is automatically masked or aggregated in dashboards, with detailed views requiring explicit permission.</li>
       <li><strong>Comprehensive audit trails:</strong> Every sensitive action (user account modifications, data exports, configuration changes) is logged with who, what, when, and why.</li>
       <li><strong>Data scoping:</strong> Users automatically see only data for their assigned regions, teams, or products without manual filtering.</li>
@@ -507,7 +507,7 @@ export const blogPosts = [
     
     <div class="tech-talk">
       <p><strong>"Data Privacy in Analytics Systems"</strong> by Katharine Jarmul (KIProtect)</p>
-      <p>Katharine discusses differential privacy, k-anonymity, and practical approaches to PII redaction in dashboards. She covers GDPR compliance, data minimization principles, and how to provide useful analytics while protecting user privacy—including when aggregation alone isn't sufficient.</p>
+      <p>Katharine discusses differential privacy, k-anonymity, and practical approaches to PII redaction in dashboards. She covers GDPR compliance, data minimization principles, and how to provide useful analytics while protecting user privacy, even when aggregation alone isn't sufficient.</p>
     </div>
 
     <h2>UX Patterns for Better Decision-Making</h2>
@@ -530,7 +530,7 @@ export const blogPosts = [
       <p>Jock explains Tableau's visual analytics paradigm, covering how to design progressive disclosure in dashboards, create meaningful drill-down paths, and maintain context during exploration. He demonstrates patterns for linking visualizations and preserving user filters across dashboard states.</p>
     </div>
 
-    <h2>What I Learned</h2>
+    <h2>Lessons learned</h2>
     <p>Building effective dashboards is about empowering people to act confidently, not overwhelming them with data. The best dashboards are fast, secure, and answer specific questions without requiring deep analysis.</p>
     <p>The key insight: every visualization should either answer "what's happening?" or "what should I do about it?" If a chart doesn't serve one of those purposes, it's just decoration. Focus on the metrics that drive decisions, make them instantly understandable, and provide clear paths to action.</p>
     
@@ -548,27 +548,27 @@ export const blogPosts = [
 {
   id: 6,
   slug: "vibe-coding-intuitive-development-flow",
-  title: "Vibe Coding: Building Software Through Intuition and Flow",
-  excerpt: "How embracing intuitive development patterns and minimal friction can lead to more creative, productive coding sessions.",
-  summary: "Exploring the philosophy and practices of vibe coding—where intuition, rapid iteration, and creative flow drive development.",
+  relatedSlug: "building-nitoons-cross-platform-scriptwriting",
+  title: "Vibe coding and the limits of rapid prototyping",
+  excerpt: "Using quick experiments to explore product ideas, decide when to refactor and recognise work that needs more planning before coding.",
   tags: ["DX", "Productivity", "Philosophy", "Tools"],
   date: "2025-01-15",
   readTime: "8 min read",
   hero: vibe,
   content: `
     <h2>What Is Vibe Coding?</h2>
-    <p>Vibe coding is my term for an approach to software development that prioritizes intuition, creative flow, and rapid iteration over rigid planning and excessive tooling. It's about finding your rhythm, trusting your instincts, and building in a state of focused immersion where the code feels like it's writing itself. Think of it as the programming equivalent of being "in the zone"—where technical decisions feel natural and creativity flows freely.</p>
+    <p>Here, “vibe coding” describes an approach to software development that prioritizes intuition, creative flow, and rapid iteration over rigid planning and excessive tooling. It's about finding your rhythm, trusting your instincts, and building in a state of focused immersion where the code feels like it's writing itself. Think of it as the programming equivalent of being "in the zone," where technical decisions feel natural and creativity flows freely.</p>
     
     <div class="tech-talk">
       <p><strong>"Flow: The Psychology of Optimal Experience"</strong> by Mihaly Csikszentmihalyi (TED)</p>
-      <p>Mihaly introduces the concept of flow states—complete absorption in an activity where time seems to disappear. He explains the conditions that create flow: clear goals, immediate feedback, and balanced challenge. Understanding flow psychology is fundamental to vibe coding, as it describes the mental state we're trying to achieve when coding intuitively.</p>
+      <p>Mihaly describes a flow state as a moment when you become so absorbed in an activity that you lose track of time. He explains the conditions that create flow: clear goals, immediate feedback, and balanced challenge. Understanding flow psychology is fundamental to vibe coding, as it describes the mental state we're trying to achieve when coding intuitively.</p>
     </div>
 
     <h2>Avoiding Over-Engineering</h2>
     <p>Vibe coding rejects premature optimization and excessive abstraction. In my experience, the best code emerges from solving real problems, not anticipating hypothetical ones:</p>
     <ul>
       <li><strong>Start simple:</strong> Build the most straightforward solution that works, then let patterns emerge from actual use cases.</li>
-      <li><strong>Refactor from experience:</strong> Wait to abstract until you feel friction from repetition—not because a design pattern suggests you should.</li>
+      <li><strong>Refactor from experience:</strong> Introduce an abstraction when repetition starts to slow you down.</li>
       <li><strong>Escape decision paralysis:</strong> Instead of spending hours debating architecture options, start building and course-correct based on what you learn.</li>
       <li><strong>Trust your gut:</strong> If something feels overcomplicated, it probably is. Complexity should justify itself, not be assumed necessary.</li>
     </ul>
@@ -580,7 +580,7 @@ export const blogPosts = [
     
     <div class="tech-talk">
       <p><strong>"The Art of Destroying Software"</strong> by Greg Young (GOTO Conference)</p>
-      <p>Greg advocates for writing deletable code—systems designed to be easily replaced rather than endlessly maintained. He discusses how premature abstraction creates coupling that prevents change, and why vibe coding's iterative approach naturally produces more replaceable components.</p>
+      <p>Greg advocates for writing code that is easy to delete and replace. He discusses how premature abstraction creates coupling that prevents change, and why vibe coding's iterative approach naturally produces more replaceable components.</p>
     </div>
 
     <h2>Tools That Support Flow State</h2>
@@ -618,11 +618,11 @@ export const blogPosts = [
     
     <div class="tech-talk">
       <p><strong>"Design, Composition, and Performance"</strong> by Rich Hickey (InfoQ)</p>
-      <p>Rich discusses how to design systems that can be composed and evolved. He argues that good design isn't about predicting all future needs, but about creating components that can be combined in unexpected ways—perfectly aligned with vibe coding's emergent approach to architecture.</p>
+      <p>Rich discusses how to design systems that can be composed and evolved. He argues that good design isn't about predicting all future needs, but about creating components that can be combined in unexpected ways. That flexibility lets the architecture take shape as you build.</p>
     </div>
 
     <h2>Finding Structure Without Losing Flow</h2>
-    <p>Vibe coding isn't about abandoning all structure—it's about finding minimal viable structure that supports creativity rather than constraining it. I apply discipline selectively:</p>
+    <p>Vibe coding benefits from enough structure to support creative work. That discipline can take several forms:</p>
     <ul>
       <li><strong>Tests as safety nets:</strong> Write tests that give you confidence to refactor boldly, not comprehensive test suites that become maintenance burdens.</li>
       <li><strong>Types that clarify:</strong> Use type systems when they catch real bugs and document intent, but avoid ceremony that requires annotations everywhere for marginal benefit.</li>
@@ -632,7 +632,7 @@ export const blogPosts = [
     
     <div class="tech-talk">
       <p><strong>"Boundaries"</strong> by Gary Bernhardt (SCNA)</p>
-      <p>Gary presents a functional core, imperative shell pattern that separates pure logic from effects. This lightweight architecture provides just enough structure to maintain testability and clarity without imposing framework overhead—embodying vibe coding's principle of minimal effective structure.</p>
+      <p>Gary presents a functional core, imperative shell pattern that separates pure logic from effects. This lightweight architecture provides just enough structure to maintain testability and clarity without the overhead of a framework.</p>
     </div>
     
     <div class="tech-talk">
@@ -652,7 +652,7 @@ export const blogPosts = [
     
     <div class="tech-talk">
       <p><strong>"Deep Work in a Distracted World"</strong> by Cal Newport (Google Talks)</p>
-      <p>Cal presents research on how deep, focused work produces the best outcomes and how modern work environments actively prevent it. He provides strategies for protecting attention and creating conditions for flow—essential for teams trying to foster vibe coding culture.</p>
+      <p>Cal presents research on how deep, focused work produces the best outcomes and how modern work environments actively prevent it. He provides strategies for protecting attention and helping teams make time for uninterrupted coding.</p>
     </div>
     
     <div class="tech-talk">
@@ -671,11 +671,11 @@ export const blogPosts = [
     
     <div class="tech-talk">
       <p><strong>"Formal Methods in Practice"</strong> by Hillel Wayne (Strange Loop)</p>
-      <p>Hillel demonstrates when formal specification and verification are necessary, contrasting them with exploratory development. He helps developers understand which problems benefit from rigorous upfront design versus iterative discovery—providing context for when to abandon vibe coding in favor of formal methods.</p>
+      <p>Hillel demonstrates when formal specification and verification are necessary, contrasting them with exploratory development. He helps developers understand which problems benefit from rigorous upfront design versus iterative discovery. That distinction helps me decide when to switch from vibe coding to formal methods.</p>
     </div>
 
     <h2>Final Thoughts</h2>
-    <p>Vibe coding is about rediscovering the joy and effectiveness of building software—working in flow states, trusting your instincts, and letting good design emerge naturally through practice. It's not a rigid methodology to adopt wholesale, but rather a mindset that can make your most productive coding sessions more frequent and more enjoyable.</p>
+    <p>For me, the joy of vibe coding comes from settling into a rhythm, trusting my instincts, and letting the design emerge as I work. It's not a rigid methodology to adopt wholesale, but rather a mindset that can make your most productive coding sessions more frequent and more enjoyable.</p>
     <p>The core principle is simple: remove friction between your ideas and working code. When tools get out of your way, when you trust yourself to iterate toward good solutions, and when you protect the mental space for deep focus, you'll find that the best code often writes itself. That's the vibe.</p>
     
     <div class="tech-talk">

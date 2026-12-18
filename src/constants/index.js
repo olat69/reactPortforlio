@@ -1,13 +1,7 @@
 import cert1 from "../assets/cert-1.jpeg";
 import cert2 from "../assets/cert-2.jpeg";
 
-export { ABOUT_TEXT, HERO_CONTENT } from "../content/index.js";
-
-export const CONTACT = {
-  address: "Lagos, Nigeria",
-  phoneNo: "+234 705 650 2162",
-  email: "olaniyantemitope69@gmail.com",
-};
+export { ABOUT_TEXT, CONTACT, HERO_CONTENT } from "../content/index.js";
 
 export const CERTIFICATIONS = [
   {

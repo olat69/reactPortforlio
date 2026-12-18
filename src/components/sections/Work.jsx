@@ -68,7 +68,7 @@ export default function Work() {
           Selected Work
         </p>
         <h2 className="type-section" style={{ marginBottom: "4rem" }}>
-          Software I&apos;ve built.
+          Engineering projects
         </h2>
 
         {/* Featured project */}

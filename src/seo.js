@@ -1,4 +1,4 @@
-import { blogPosts, CONTACT, HERO_ROLE } from "./content";
+import { blogPosts, caseStudies, CONTACT, HERO_ROLE } from "./content";
 
 export const siteOrigin = "https://olaniyan-temitope-portfolio.vercel.app";
 const author = {
@@ -18,20 +18,16 @@ export function pageMetadata(pathname) {
   if (path === "/") {
     return {
       url,
-      title: `Temitope Olaniyan | ${HERO_ROLE} in Lagos, Nigeria`,
-      description: "Temitope Olaniyan is an AI engineer in Lagos, Nigeria. Explore his work in retrieval-augmented generation, real-time voice, and AI-powered software.",
+      title: `Temitope Olaniyan | ${HERO_ROLE} & Full-Stack Developer`,
+      description: "Temitope Olaniyan builds software from prototype to production. Explore his Engineering projects, case studies and technical writing.",
       image: portrait,
       schema: {
         ...author,
+        alternateName: "Temitope Olaniyan",
         image: portrait,
         jobTitle: HERO_ROLE,
         email: "mailto:" + CONTACT.email,
         telephone: CONTACT.phoneNo.replaceAll(" ", ""),
-        address: {
-          "@type": "PostalAddress",
-          addressLocality: "Lagos",
-          addressCountry: "NG",
-        },
         sameAs: [
           "https://github.com/olat69",
           "https://www.linkedin.com/in/temitope-olaniyan",
@@ -62,6 +58,35 @@ export function pageMetadata(pathname) {
           headline: post.title,
           url: `${url}/${post.slug}`,
         })),
+      },
+    };
+  }
+
+  const project = caseStudies.find(({ slug }) => path === `/projects/${slug}`);
+  if (project) {
+    const image = new URL(project.image, siteOrigin).href;
+    return {
+      url,
+      title: project.headline,
+      description: project.summary,
+      image,
+      imageAlt: project.imageAlt,
+      schema: {
+        "@type": "Article",
+        headline: project.headline,
+        description: project.summary,
+        genre: "Case study",
+        articleSection: project.focusArea,
+        author,
+        image,
+        url,
+        mainEntityOfPage: url,
+        about: {
+          "@type": "SoftwareApplication",
+          name: project.title,
+          description: project.description,
+          url: project.url,
+        },
       },
     };
   }

@@ -5,8 +5,12 @@ const read = (path) => readFileSync("dist/" + path, "utf8");
 const sitemap = read("sitemap.xml");
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]));
 const paths = urls.map((url) => url.pathname);
-const posts = readdirSync("dist/blog").filter((name) => name.endsWith(".html"));
-const expected = ["/", "/blog", ...posts.map((name) => "/blog/" + name.slice(0, -5))];
+const expected = ["/", "/blog"];
+for (const section of ["blog", "projects"]) {
+  for (const file of readdirSync("dist/" + section)) {
+    if (file.endsWith(".html")) expected.push(`/${section}/${file.slice(0, -5)}`);
+  }
+}
 assert.deepEqual([...paths].sort(), expected.sort(), "Sitemap must list each public page once");
 
 const origin = urls[0].origin;
@@ -18,6 +22,8 @@ assert.ok(read("robots.txt").includes(`Sitemap: ${origin}/sitemap.xml`));
 assert.match(read("404.html"), /name="robots" content="noindex"/);
 assert.doesNotMatch(read("404.html"), /rel="canonical"/);
 
+const home = read("index.html");
+const articles = expected.filter((path) => path.startsWith("/blog/")).map((path) => read(path.slice(1) + ".html"));
 const titles = new Set();
 const descriptions = new Set();
 for (const { href, pathname } of urls) {
@@ -38,7 +44,19 @@ for (const { href, pathname } of urls) {
 
   const schema = JSON.parse(head.match(/type="application\/ld\+json">(.+?)<\/script>/s)?.[1]);
   assert.equal(schema.url, href);
-  assert.equal(schema["@type"], pathname === "/" ? "Person" : pathname === "/blog" ? "Blog" : "BlogPosting");
+  const isProject = pathname.startsWith("/projects/");
+  const indexTypes = { "/": "Person", "/blog": "Blog" };
+  const type = indexTypes[pathname] ?? (isProject ? "Article" : "BlogPosting");
+  assert.equal(schema["@type"], type);
+  if (isProject) {
+    assert.equal(schema.about["@type"], "SoftwareApplication");
+    assert.ok(schema.about.name && schema.author.name);
+    assert.ok(head.includes('property="og:type" content="article"'));
+    assert.ok(home.includes(`href="${pathname}"`), `Project missing from home: ${pathname}`);
+    assert.match(body, /href="\/blog\/[a-z0-9-]+"/, pathname);
+    assert.match(body, /href="\/projects\/[a-z0-9-]+"/, pathname);
+    assert.ok(articles.some((html) => html.includes(`href="${pathname}"`)), `Missing article backlink to ${pathname}`);
+  }
   const image = new URL(head.match(/property="og:image" content="([^"]+)"/)?.[1]);
   if (image.origin === origin) assert.ok(existsSync("dist" + image.pathname), image.href);
 

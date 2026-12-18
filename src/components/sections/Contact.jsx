@@ -74,8 +74,6 @@ export default function Contact() {
           >
             +234 705 650 2162
           </a>
-          <span aria-hidden="true">·</span>
-          <span>Lagos, Nigeria</span>
         </div>
 
         {/* Social links */}

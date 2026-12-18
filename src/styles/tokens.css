@@ -17,7 +17,7 @@
   --font-sans:    "Hanken Grotesk Variable", "Hanken Grotesk", "Inter", system-ui, sans-serif;
   --font-mono:    "Space Mono", "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Backgrounds — dark monochrome default */
+  /* Default dark monochrome backgrounds */
   --color-bg-0:   #0f1115;
   --color-bg-1:   #171a1f;
   --color-bg-2:   #20252d;
@@ -26,7 +26,7 @@
   --color-text-primary: #f1f4f8;
   --color-text-muted:   #a0a8b6;
 
-  /* Accent — Turquoise Blue */
+  /* Turquoise blue accent */
   --color-accent:     #21d4d9;
   --color-accent-dim: #119ca6;
 

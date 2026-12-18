@@ -8,9 +8,9 @@ gsap.registerPlugin(ScrollTrigger);
 
 const ABOUT_PARAGRAPHS = [
   ABOUT_TEXT,
-  "I’ve used AI to help people find answers in documents and code, tailor learning material to their needs, and turn raw information into reports they can act on. I’ve also built real-time voice features and used image generation in creative workflows.",
-  "I design for the fact that models can be slow or wrong, connecting them to relevant sources, use fixed rules when results need to be consistent, and make outputs easy to verify. After launch, I monitor errors, response times, and costs so I can see where a feature needs improvements.",
-  "A brief can start with a sentence as simple as ‘this takes too long.’, 'This needs to be effective and dependable'. I work with teams and as a solo engineer to turn that into measurable goals, decide what to ship first, and make the trade-offs around time and cost optimization clear. After deployment, I look at outputs and feedbacks to help decide what’s worth building next.",
+  "An interest in building solutions took shape while studying computer science, where exposure to software development showed how an idea could become something people use. That interest grew into a focus on shaping products that make a meaningful difference in everyday activities.",
+  "That focus carries through the entire process, from understanding the problem and collaborating on decisions to designing, building and improving the software. Clear interfaces and dependable systems matter because the experience should remain useful long after the first prototype.",
+  "AI is an important part of that perspective. Its value extends beyond helping build software or adding visible features: thoughtfully integrated into a system’s architecture, it can help software work more intelligently and efficiently.",
 ];
 
 export default function About() {
@@ -64,7 +64,7 @@ export default function About() {
           }}
           className="md-grid-2"
         >
-          {/* Left — photo */}
+          {/* Photo on the left */}
           <div
             data-about-anim
             style={{
@@ -115,14 +115,14 @@ export default function About() {
             />
           </div>
 
-          {/* Right — text */}
+          {/* Text on the right */}
           <div>
             <h2
               className="type-section"
               data-about-anim
               style={{ marginBottom: "2rem" }}
             >
-              How I build with AI
+              From idea to useful software
             </h2>
 
             {ABOUT_PARAGRAPHS.map((p, i) => (
