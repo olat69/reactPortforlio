@@ -3,16 +3,32 @@ import { renderToString } from "react-dom/server";
 import { HelmetProvider } from "react-helmet-async";
 import { StaticRouter } from "react-router-dom";
 import App from "./App";
-import { blogPosts } from "./content";
+import { blogPosts, caseStudies } from "./content";
 import { siteOrigin } from "./seo";
 
 const paths = new Set(["/", "/blog"]);
-for (const { slug } of blogPosts) {
-  const path = `/blog/${slug}`;
-  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug) || paths.has(path)) {
-    throw new Error(`Invalid or duplicate blog slug: ${slug}`);
+const collections = { blog: blogPosts, projects: caseStudies };
+for (const [section, items] of Object.entries(collections)) {
+  for (const { slug } of items) {
+    const path = `/${section}/${slug}`;
+    if (!slug || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug) || paths.has(path)) {
+      throw new Error(`Invalid or duplicate URL: ${path}`);
+    }
+    paths.add(path);
   }
-  paths.add(path);
+}
+
+for (const project of caseStudies) {
+  if (!project.headline || !project.sections?.length ||
+      !paths.has(`/projects/${project.relatedProject}`) ||
+      !paths.has(`/blog/${project.articleSlug}`)) {
+    throw new Error(`Incomplete case study or broken related link for ${project.slug}`);
+  }
+}
+for (const post of blogPosts) {
+  if (post.relatedSlug && !paths.has(`/blog/${post.relatedSlug}`)) {
+    throw new Error(`Unknown related article for ${post.slug}`);
+  }
 }
 
 function renderPage(template, path) {
@@ -32,7 +48,9 @@ function renderPage(template, path) {
 
 async function prerender() {
   const template = await readFile("dist/index.html", "utf8");
-  await mkdir("dist/blog", { recursive: true });
+  for (const section of Object.keys(collections)) {
+    await mkdir(`dist/${section}`, { recursive: true });
+  }
   for (const path of [...paths, "/404"]) {
     const filename = path === "/" ? "/index" : path;
     await writeFile(`dist${filename}.html`, renderPage(template, path));

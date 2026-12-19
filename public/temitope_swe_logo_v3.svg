@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 680 320" role="img">
-<title>Temitope.SWE — Temitope Olaniyan</title>
+<title>Temitope.SWE by Temitope Olaniyan</title>
 <desc>Temitope Olaniyan, AI Engineer</desc>
 
 <style>
@@ -72,7 +72,7 @@
 <!-- Top rule -->
 <line x1="58" y1="64" x2="622" y2="64" stroke-width="0.5" class="rule rule-draw-thin"/>
 
-<!-- Single text element — Temitope in white, .SWE in teal, font-size tuned to fit 58–622 -->
+<!-- Single text element with Temitope in white, .SWE in teal, font-size tuned to fit 58–622 -->
 <g class="wordmark-group">
   <text x="58" y="170"
     font-family="-apple-system, 'Inter', 'Helvetica Neue', sans-serif"

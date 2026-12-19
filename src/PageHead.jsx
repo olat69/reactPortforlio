@@ -15,8 +15,8 @@ export default function PageHead() {
   }
 
   const { title, description, url, image, schema } = page;
-  const isArticle = schema["@type"] === "BlogPosting";
-  const imageAlt = isArticle ? title : "Temitope Olaniyan";
+  const isArticle = ["BlogPosting", "Article"].includes(schema["@type"]);
+  const imageAlt = page.imageAlt ?? (isArticle ? title : "Temitope Olaniyan");
   const jsonLd = JSON.stringify({ "@context": "https://schema.org", ...schema });
 
   return (

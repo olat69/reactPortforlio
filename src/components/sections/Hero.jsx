@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { ExternalLink } from "lucide-react";
 import gsap from "gsap";
 import { SplitText } from "gsap/SplitText";
+import ScatterPortrait from "../ui/ScatterPortrait";
 import { HERO_CONTENT, HERO_ROLE } from "../../content";
 
 gsap.registerPlugin(SplitText);
@@ -145,8 +146,8 @@ export default function Hero() {
         </div>
 
         {/* Hero portrait */}
-        <div ref={imageRef} className="hero-image" aria-hidden="false">
-          <img src="/hero.jpeg" alt="Temitope Olaniyan" width={1080} height={1080} loading="eager" />
+        <div ref={imageRef} className="hero-image">
+          <ScatterPortrait />
         </div>
       </div>
 

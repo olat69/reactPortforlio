@@ -160,7 +160,7 @@ export default function Timeline() {
           Experience
         </p>
         <h2 className="type-section" style={{ marginBottom: "4rem" }}>
-          Where I&apos;ve worked.
+          Professional journey.
         </h2>
 
         {/* Timeline spine */}

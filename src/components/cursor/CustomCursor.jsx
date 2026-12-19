@@ -43,7 +43,7 @@ export default function CustomCursor() {
 
     const animate = () => {
       if (prefersReduced) {
-        /* Snap — no lerp */
+        /* Snap without interpolation */
         ringPosRef.current = { ...mouseRef.current };
       } else {
         const lerp = 0.12;

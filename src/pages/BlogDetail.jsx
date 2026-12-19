@@ -1,13 +1,16 @@
 import { useParams, Link } from "react-router-dom";
 import { Calendar, Clock } from "lucide-react";
 import NotFound from "./NotFound";
-import { blogPosts } from "../content";
+import { blogPosts, caseStudies } from "../content";
 
 const BlogDetail = () => {
   const { slug } = useParams();
   const blogPost = blogPosts.find((post) => post.slug === slug);
 
   if (!blogPost) return <NotFound />;
+
+  const relatedProjects = caseStudies.filter((project) => project.articleSlug === slug);
+  const related = blogPosts.find((post) => post.slug === blogPost.relatedSlug);
 
   return (
     <article className="pt-28 pb-12 px-5 max-w-3xl mx-auto">
@@ -65,6 +68,15 @@ const BlogDetail = () => {
           ))}
         </div>
       </div>
+
+      <nav className="related-reading" aria-label="Related reading">
+        <h2 className="type-label">Related reading</h2>
+        {relatedProjects.map((project) => (
+          <Link key={project.slug} to={`/projects/${project.slug}`}>{project.headline}</Link>
+        ))}
+        {related && <Link to={`/blog/${related.slug}`}>{related.title}</Link>}
+        <Link to="/#work">Explore all engineering projects</Link>
+      </nav>
     </article>
   );
 };

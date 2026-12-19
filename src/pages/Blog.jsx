@@ -13,10 +13,11 @@ const Blog = () => {
     >
       <div style={{ maxWidth: "900px", margin: "0 auto" }}>
         <header className="mb-8">
-          <h1 className="text-3xl md:text-4xl font-bold">Blog & Articles</h1>
+          <h1 className="text-3xl md:text-4xl font-bold">AI and software engineering blog</h1>
           <p className="text-[var(--color-text-muted)] mt-2">
-            Notes on full-stack systems, AI product engineering, architecture,
-            and the craft of shipping dependable software.
+            Insights from <Link to="/#about" className="underline">Temitope Olaniyan</Link> on
+            building AI products, choosing backend tools and designing web and mobile apps.
+            Explore the <Link to="/#work" className="underline">engineering projects</Link>.
           </p>
         </header>
 

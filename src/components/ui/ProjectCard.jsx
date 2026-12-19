@@ -2,6 +2,15 @@ import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 
+function StudyLink({ project }) {
+  if (!project.slug) return null;
+  return (
+    <Link to={`/projects/${project.slug}`} aria-label={`Read case study for ${project.title}`} className="text-sm underline underline-offset-4">
+      Read case study
+    </Link>
+  );
+}
+
 /* ─── Featured (full-width) card ───────────────────────────── */
 export function FeaturedCard({ project }) {
   const {
@@ -83,10 +92,11 @@ export function FeaturedCard({ project }) {
         </div>
 
         {/* Links */}
-        <div style={{ display: "flex", gap: "1.25rem", alignItems: "center" }}>
+        <div style={{ display: "flex", gap: "1.25rem", alignItems: "center", flexWrap: "wrap" }}>
           {url && (
             <a
               href={url}
+              aria-label={`Visit ${title}`}
               target="_blank"
               rel="noopener noreferrer"
               style={{
@@ -106,6 +116,7 @@ export function FeaturedCard({ project }) {
               {linkLabel} <ArrowUpRight size={14} />
             </a>
           )}
+          <StudyLink project={project} />
           {git && (
             <a
               href={git}
@@ -225,6 +236,7 @@ export function CompactCard({ project }) {
           {url && (
             <a
               href={url}
+              aria-label={`Visit ${title}`}
               target="_blank"
               rel="noopener noreferrer"
               style={{
@@ -241,6 +253,7 @@ export function CompactCard({ project }) {
               {linkLabel} <ArrowUpRight size={12} />
             </a>
           )}
+          <StudyLink project={project} />
           {git && (
             <a
               href={git}
@@ -261,12 +274,12 @@ export function CompactCard({ project }) {
               <FaGithub size={13} /> Code
             </a>
           )}
-          {project.articleSlug && (
+          {!project.slug && project.articleSlug && (
             <Link
               to={`/blog/${project.articleSlug}`}
               className="text-sm underline underline-offset-4"
             >
-              How I built {title}
+              How {title} was built
             </Link>
           )}
         </div>
